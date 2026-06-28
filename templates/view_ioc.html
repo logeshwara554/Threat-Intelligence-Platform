@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>IOC Details</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/style.css')}}">
+
+</head>
+
+<body>
+
+<div class="details">
+
+<h1>IOC Details</h1>
+
+<h3>Type</h3>
+
+<p>{{ioc.ioc_type}}</p>
+
+<h3>IOC</h3>
+
+<p>{{ioc.ioc_value}}</p>
+
+<h3>Threat</h3>
+
+<p>{{ioc.threat_level}}</p>
+
+<h3>Description</h3>
+
+<p>{{ioc.description}}</p>
+
+<h3>Date Added</h3>
+
+<p>{{ioc.date_added}}</p>
+
+<a href="/dashboard">
+
+Back
+
+</a>
+
+</div>
+
+</body>
+
+</html>

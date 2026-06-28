@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add IOC</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/style.css')}}">
+
+</head>
+
+<body>
+
+<h1 class="title">
+
+Add IOC
+
+</h1>
+
+<form class="ioc-form" action="/save" method="POST">
+
+<select name="ioc_type">
+
+<option>IP</option>
+
+<option>Domain</option>
+
+<option>URL</option>
+
+<option>Hash</option>
+
+</select>
+
+<input
+name="ioc_value"
+placeholder="IOC Value"
+required>
+
+<select name="threat_level">
+
+<option>Low</option>
+
+<option>Medium</option>
+
+<option>High</option>
+
+<option>Critical</option>
+
+</select>
+
+<textarea
+name="description"
+placeholder="Description"></textarea>
+
+<button>
+
+Save IOC
+
+</button>
+
+</form>
+
+</body>
+
+</html>

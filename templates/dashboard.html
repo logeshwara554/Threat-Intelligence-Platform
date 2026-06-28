@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h1 class="title">
+
+Threat Intelligence Dashboard
+
+</h1>
+
+<div class="navbar">
+
+<a href="/dashboard">Dashboard</a>
+
+<a href="/add">Add IOC</a>
+
+<form action="/search">
+
+<input
+type="text"
+name="q"
+placeholder="Search IOC">
+
+<button>
+
+Search
+
+</button>
+
+</form>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<h2>Total IOCs</h2>
+
+<h1 class="counter">{{total}}</h1>
+
+</div>
+
+<div class="card high">
+
+<h2>High</h2>
+
+<h1>{{high}}</h1>
+
+</div>
+
+<div class="card critical">
+
+<h2>Critical</h2>
+
+<h1>{{critical}}</h1>
+
+</div>
+
+<div class="card medium">
+
+<h2>Medium</h2>
+
+<h1>{{medium}}</h1>
+
+</div>
+
+<div class="card low">
+
+<h2>Low</h2>
+
+<h1>{{low}}</h1>
+
+</div>
+
+</div>
+
+<div class="chart">
+
+<canvas id="riskChart"></canvas>
+
+</div>
+
+<div class="chart">
+
+<canvas id="typeChart"></canvas>
+
+</div>
+
+<h2>Live Threat Feed</h2>
+
+<div id="feed" class="feed-box">
+
+</div>
+
+<h2>Latest IOCs</h2>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Type</th>
+
+<th>IOC</th>
+
+<th>Threat</th>
+
+<th>Description</th>
+
+<th>Actions</th>
+</tr>
+
+{% for ioc in iocs %}
+
+<tr>
+
+<td>{{ioc.id}}</td>
+
+<td>{{ioc.ioc_type}}</td>
+
+<td>{{ioc.ioc_value}}</td>
+
+<td>{{ioc.threat_level}}</td>
+
+<td>{{ioc.description}}</td>
+
+<td>
+
+<a href="/ioc/{{ioc.id}}">
+
+View
+
+</a>
+
+|
+
+<a href="/delete/{{ioc.id}}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<script>
+
+const ctx=document.getElementById("riskChart");
+
+new Chart(ctx,{
+
+type:"doughnut",
+
+data:{
+
+labels:["Critical","High","Medium","Low"],
+
+datasets:[{
+
+data:[
+{{critical}},
+{{high}},
+{{medium}},
+{{low}}
+]
+
+}]
+
+}
+
+});
+new Chart(document.getElementById("typeChart"),{
+
+type:"bar",
+
+data:{
+
+labels:["IP","Domain","URL","Hash"],
+
+datasets:[{
+
+label:"IOC Types",
+
+data:[7,5,3,2]
+
+}]
+
+}
+
+});
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>
